@@ -296,8 +296,8 @@ const Research: React.FC = () => (
               machine learning, or mentoring the students who build these robots with us.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link to="/support/technical-support" className="custom-button">Offer technical support</Link>
-              <Link to="/support/educational-institutions" className="custom-button">Partner as an institution</Link>
+              <Link to="/support#volunteer" className="custom-button">Offer technical support</Link>
+              <Link to="/support#partner" className="custom-button">Partner as an institution</Link>
             </div>
           </div>
           <SmartImage

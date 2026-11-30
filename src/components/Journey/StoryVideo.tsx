@@ -1,5 +1,5 @@
 import React from 'react';
-import { asset } from '../../utils/asset';
+import AutoVideo from './AutoVideo';
 
 type StoryVideoProps = {
   /** Path without extension, e.g. "resources/Geneva2026/web/prep-programming" */
@@ -10,22 +10,14 @@ type StoryVideoProps = {
 };
 
 /**
- * Lazy video player: nothing downloads until the visitor presses play, and a
+ * A story video in its own figure. It plays by itself, silent and without a player bar (AutoVideo.tsx), and the
  * poster frame holds the layout so there is no shift.
  */
 const StoryVideo: React.FC<StoryVideoProps> = ({ base, label, caption, className = '' }) => (
   <figure className={className}>
-    <video
-      className="video-frame"
-      controls
-      preload="none"
-      playsInline
-      poster={asset(`${base}-poster.jpg`)}
-      aria-label={label}
-    >
-      <source src={asset(`${base}.mp4`)} type="video/mp4" />
-      Your browser does not support embedded video.
-    </video>
+    <div className="relative">
+      <AutoVideo base={base} label={label} className="video-frame" />
+    </div>
     {caption && <figcaption className="type-caption mt-2">{caption}</figcaption>}
   </figure>
 );

@@ -20,6 +20,9 @@ const About = lazy(() => import('./pages/about'));
 const StoryPage = lazy(() => import('./pages/story'));
 const Support = lazy(() => import('./pages/support'));
 const Programs = lazy(() => import('./pages/programs'));
+const SpikePrimeBootcamp = lazy(() => import('./pages/programmes/SpikePrimeBootcamp'));
+const IntroRoboticsWorkshop = lazy(() => import('./pages/programmes/IntroRoboticsWorkshop'));
+const RoboticsAiBootcamp = lazy(() => import('./pages/programmes/RoboticsAiBootcamp'));
 const MembershipForm = lazy(() => import('./pages/membershipform'));
 const ProjectsPage = lazy(() => import('./pages/projects'));
 const NewsPage = lazy(() => import('./pages/news'));
@@ -43,16 +46,6 @@ const RoboCorePilot = lazy(() => import('./pages/robocore-pilot'));
 // Project subpages
 const GypulShowcase = lazy(() => import('./components/Projects/GypulShowcase'));
 
-// Support subpages
-const DonationsPage = lazy(() => import('./components/SupportPages/DonationsPage'));
-const SponsorshipsPage = lazy(() => import('./components/SupportPages/SponsorshipsPage'));
-const FundraisingPage = lazy(() => import('./components/SupportPages/FundraisingPage'));
-const MentorshipPage = lazy(() => import('./components/SupportPages/MentorshipPage'));
-const TechnicalSupportPage = lazy(() => import('./components/SupportPages/TechnicalSupportPage'));
-const EventCoordinationPage = lazy(() => import('./components/SupportPages/EventCoordinationPage'));
-const CorporatePartnershipsPage = lazy(() => import('./components/SupportPages/CorporatePartnershipsPage'));
-const EducationalPartnershipsPage = lazy(() => import('./components/SupportPages/EducationalPartnershipsPage'));
-const NonprofitPartnershipPage = lazy(() => import('./components/SupportPages/NonprofitPartnershipPage'));
 
 // Team/Partner pages
 const Technicbots = lazy(() => import('./components/Technibots/technicbots'));
@@ -160,6 +153,11 @@ const App: React.FC = () => {
                 <Route path="/events/:slug" element={<StoryPage kind="event" />} />
                 <Route path="/support" element={<Support />} />
                 <Route path="/programs" element={<Programs />} />
+                {/* One page per programme (list: src/data/programmes.ts). Completed ones are records of what
+                    happened; the planned one says plainly that it has not run yet. */}
+                <Route path="/programs/spike-prime-bootcamp" element={<SpikePrimeBootcamp />} />
+                <Route path="/programs/intro-robotics-workshop" element={<IntroRoboticsWorkshop />} />
+                <Route path="/programs/robotics-ai-bootcamp" element={<RoboticsAiBootcamp />} />
                 <Route path="/events" element={<Navigate to="/programs" replace />} />
                 <Route path="/projects" element={<ProjectsPage />} />
                 <Route path="/news" element={<NewsPage />} />
@@ -169,16 +167,17 @@ const App: React.FC = () => {
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/terms" element={<Terms />} />
 
-                {/* Support pages */}
-                <Route path="/support/donations" element={<DonationsPage />} />
-                <Route path="/support/sponsorships" element={<SponsorshipsPage />} />
-                <Route path="/support/fundraising" element={<FundraisingPage />} />
-                <Route path="/support/mentorship" element={<MentorshipPage />} />
-                <Route path="/support/technical-support" element={<TechnicalSupportPage />} />
-                <Route path="/support/event-coordination" element={<EventCoordinationPage />} />
-                <Route path="/support/corporate-partnerships" element={<CorporatePartnershipsPage />} />
-                <Route path="/support/educational-institutions" element={<EducationalPartnershipsPage />} />
-                <Route path="/support/nonprofits" element={<NonprofitPartnershipPage />} />
+                {/* The nine old Support sub-pages were replaced by the one Support page (30 Nov 2026). Their addresses
+                    forward to it, to the matching section where there is one. */}
+                <Route path="/support/sponsorships" element={<Navigate to="/support#partner" replace />} />
+                <Route path="/support/corporate-partnerships" element={<Navigate to="/support#partner" replace />} />
+                <Route path="/support/educational-institutions" element={<Navigate to="/support#partner" replace />} />
+                <Route path="/support/nonprofits" element={<Navigate to="/support#partner" replace />} />
+                <Route path="/support/mentorship" element={<Navigate to="/support#volunteer" replace />} />
+                <Route path="/support/technical-support" element={<Navigate to="/support#volunteer" replace />} />
+                <Route path="/support/event-coordination" element={<Navigate to="/support#volunteer" replace />} />
+                <Route path="/support/donations" element={<Navigate to="/support" replace />} />
+                <Route path="/support/fundraising" element={<Navigate to="/support" replace />} />
 
                 {/* RoboCore: /robocore and its own subpages (/robocore/...) */}
                 <Route path="/robocore" element={

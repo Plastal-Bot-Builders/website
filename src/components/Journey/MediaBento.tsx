@@ -1,5 +1,5 @@
 import React from 'react';
-import { asset } from '../../utils/asset';
+import AutoVideo from './AutoVideo';
 import PhotoGrid, { Photo } from './PhotoGrid';
 
 type MediaBentoProps = {
@@ -31,17 +31,7 @@ const MediaBento: React.FC<MediaBentoProps> = ({
     {/* Column split and height per screen size keep the video cell close to the clip's own 9:16 shape. */}
     <div className="grid grid-cols-2 sm:grid-cols-[2fr_3fr] lg:grid-cols-2 xl:grid-cols-[2fr_3fr] gap-3 flex-1 min-h-[22rem] sm:min-h-[34rem] lg:min-h-[20rem]">
       <div className="relative rounded-lg overflow-hidden border border-surface bg-black">
-        <video
-          className="absolute inset-0 w-full h-full object-cover"
-          controls
-          preload="none"
-          playsInline
-          poster={asset(`${videoBase}-poster.jpg`)}
-          aria-label={videoLabel}
-        >
-          <source src={asset(`${videoBase}.mp4`)} type="video/mp4" />
-          Your browser does not support embedded video.
-        </video>
+        <AutoVideo base={videoBase} label={videoLabel} className="absolute inset-0 w-full h-full object-cover" />
       </div>
 
       <PhotoGrid

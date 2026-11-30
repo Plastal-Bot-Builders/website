@@ -136,19 +136,28 @@ const IctazTechFair2026: React.FC = () => (
       {/* The story */}
       <FadeContent blur duration={1000} easing="ease-out" initialOpacity={0} delay={100}>
         <section className="w-full px-4 sm:px-6 lg:px-8 py-6 lg:py-8" aria-labelledby="ictaz-hands-on">
-          <div className="max-w-7xl mx-auto">
+          {/* The words beside a photograph of the moment they describe (they stood alone in the left 60% of the
+              page; the photograph is also in the gallery below). */}
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            <div className="lg:col-span-7">
             <h2 id="ictaz-hands-on" className="type-h2 mb-4">
               <span className="text-hex">Hands on</span> the board
             </h2>
-            <p className="max-w-3xl type-body mb-4">
+            <p className="type-body mb-4">
               Visitors picked up the RoboCore controller board and played Ring Run, a game where you tilt the board to
               fly a plane through rings on screen. The moment someone picks it up and starts playing is exactly what we
               want for every classroom.
             </p>
-            <p className="max-w-3xl type-body">
+            <p className="type-body">
               People stopped by to see the robot’s parts up close, ask how it works and give us honest feedback on the
               board and the robot’s frame, among them a student from FIRST Global Zambia.
             </p>
+            </div>
+            <SmartImage
+              src={PHOTOS[1].src}
+              alt={PHOTOS[1].alt}
+              className="lg:col-span-5 w-full h-64 lg:h-72 object-cover rounded-xl"
+            />
           </div>
         </section>
       </FadeContent>
@@ -156,18 +165,20 @@ const IctazTechFair2026: React.FC = () => (
       {/* ICTAZ's interview with Fredrick at the stand */}
       <FadeContent blur duration={1000} easing="ease-out" initialOpacity={0} delay={120}>
         <section className="w-full px-4 sm:px-6 lg:px-8 py-6 lg:py-8" aria-labelledby="ictaz-video">
-          <div className="max-w-7xl mx-auto">
+          {/* The film on the left, its heading and words beside it, level with its middle. */}
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            <div className="lg:col-span-7 lg:order-1 order-2">
+              <IctazVideo />
+            </div>
+            <div className="lg:col-span-5 lg:order-2 order-1">
             <h2 id="ictaz-video" className="type-h2 mb-4">
               <span className="text-hex">Watch:</span> RoboCore at our stand
             </h2>
-            <p className="max-w-3xl type-body mb-6">
+            <p className="type-body mb-4">
               ICTAZ filmed Fredrick Mwepu at our stand, explaining RoboCore, the controller board at its heart, and
               how far the work has come.
             </p>
-            <div className="max-w-4xl">
-              <IctazVideo />
-            </div>
-            <p className="type-caption mt-3">
+            <p className="type-caption">
               Video: ICT Association of Zambia.{' '}
               <a
                 className="text-hex hover:underline"
@@ -178,6 +189,7 @@ const IctazTechFair2026: React.FC = () => (
                 Watch on YouTube
               </a>
             </p>
+            </div>
           </div>
         </section>
       </FadeContent>

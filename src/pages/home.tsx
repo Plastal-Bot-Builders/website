@@ -100,7 +100,7 @@ const Home: React.FC = () => {
                     revealDirection="start"
                   />
                   
-                  <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                  <div className="flex flex-wrap gap-3 sm:gap-4 pt-4">
                     <Button label="Become a Member" href="/membershipform" />
                     <Button label="Get Involved" href="/programs" />
                   </div>
@@ -328,7 +328,7 @@ const Home: React.FC = () => {
                   img: 'mentor.svg',
                   title: 'Mentorship Program',
                   text: 'Guidance from experienced engineers and tech professionals.',
-                  to: '/support/mentorship'
+                  to: '/support#volunteer'
                 }, {
                   img: 'team.svg',
                   title: 'Partner With Us',

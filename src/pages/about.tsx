@@ -9,6 +9,7 @@ import { PhotoStrip } from '../components/ui/SectionMedia';
 import DecryptedText from '../components/ui/DecryptedText';
 import { SEOConfig } from '../components/SEO';
 import FadeContent from '../components/ui/FadeContent';
+import { TimelineRule } from '../components/ui/Instruments';
 
 const About: React.FC = () => {
 
@@ -109,6 +110,7 @@ const About: React.FC = () => {
                   <h1 className="type-h1">
                     <span className="text-hex">About</span> Plastal-Bot Builders
                   </h1>
+                  <TimelineRule />
                   <DecryptedText
                     text="Empowering the next generation through robotics, technology, and sustainability lies at the heart of our mission. We believe that by equipping young minds with the tools to innovate, create, and solve problems, we can inspire a future driven by ingenuity and responsibility."
                     parentClassName="block"

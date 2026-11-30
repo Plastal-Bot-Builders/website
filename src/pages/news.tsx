@@ -76,23 +76,23 @@ const NEWS_ITEMS: NewsItem[] = [
   },
   {
     id: 'spike-prime-bootcamp',
-    date: '2025',
+    date: 'May – July 2025',
     category: 'Workshop',
-    title: 'Spike Prime Robotics Bootcamp completed with CBU Robotics Club',
+    title: 'LEGO SPIKE Prime Robotics Bootcamp completed',
     summary:
-      'A 6-week, hands-on bootcamp with 50+ learners covering LEGO Spike Prime robotics, programming, CAD and 3D printing — capped off with a scavenger hunt and a final team competition.',
+      'Six weeks of building and coding robots at the American Corner, Copperbelt University, for learners aged 10 to 16: online lessons on Fridays, hands-on Saturdays, and the Scavenger Hunt Challenge to finish on 12 July.',
     image: 'resources/SpikePrime/SCAVENGERHUNT1.jpg',
-    link: { to: '/programs', label: 'Explore the program' },
+    link: { to: '/programs/spike-prime-bootcamp', label: 'Read the full record' },
   },
   {
     id: 'intro-robotics-workshop',
-    date: '2024',
+    date: 'May 2024',
     category: 'Workshop',
     title: 'Introduction to Robotics & Programming Workshop',
     summary:
       'Learners as young as six built and programmed their first robots, exploring electronics, Tinkercad simulation and Arduino programming in a hands-on community workshop.',
     image: 'resources/IntroRoboticsWorkshop/IMG_4428.jpg',
-    link: { to: '/programs', label: 'Explore the program' },
+    link: { to: '/programs/intro-robotics-workshop', label: 'See the workshop' },
   },
   {
     id: 'technicbots-partnership',
@@ -149,13 +149,16 @@ const NewsPage: React.FC = () => {
         <FadeContent blur duration={1000} easing="ease-out" initialOpacity={0}>
           <section className="w-full px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
             <div className="max-w-7xl mx-auto">
-              <h1 className="type-h1 mb-4">
-                <span className="text-hex">News &</span> Achievements
-              </h1>
-              <p className="type-body max-w-2xl">
-                Milestones from our journey — competitions, workshops, partnerships and
-                community outreach. This page grows with every step we take.
-              </p>
+              {/* Page heading: the title on the left and its introduction on the right, so neither leaves the other half of the page empty. */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-3 lg:items-end">
+                <h1 className="type-h1 lg:col-span-7">
+                  <span className="text-hex">News &</span> Achievements
+                </h1>
+                <p className="type-body lg:col-span-5">
+                  Milestones from our journey — competitions, workshops, partnerships and
+                  community outreach. This page grows with every step we take.
+                </p>
+              </div>
             </div>
           </section>
         </FadeContent>

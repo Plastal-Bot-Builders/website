@@ -183,7 +183,9 @@ const Technicbots: React.FC = () => {
                                     <h3 className="text-lg sm:text-xl font-bold mb-4 title text-center">
                                         <DecryptedText text="Impact at a Glance" />
                                     </h3>
-                                    <div className="space-y-3">
+                                    {/* Two by two: stacked four high, this card stood twice as tall as the story beside it,
+                                        which left the story's card half empty. */}
+                                    <div className="grid grid-cols-2 gap-3">
                                         {stats.map((stat, idx) => (
                                             <div key={idx} className="text-center p-3 rounded-lg" style={{ backgroundColor: 'var(--surface-bg)', border: '1px solid var(--surface-border)' }}>
                                                 <p className="text-2xl sm:text-3xl font-bold text-accent">

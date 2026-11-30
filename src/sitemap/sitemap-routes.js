@@ -11,19 +11,13 @@ export default (
     <Route path="/journey-to-geneva" />
     <Route path="/membershipform" />
     <Route path="/programs" />
+    <Route path="/programs/spike-prime-bootcamp" />
+    <Route path="/programs/intro-robotics-workshop" />
+    <Route path="/programs/robotics-ai-bootcamp" />
     <Route path="/projects" />
     
     {/* Support Pages */}
     <Route path="/support" />
-    <Route path="/support/donations" />
-    <Route path="/support/sponsorships" />
-    <Route path="/support/fundraising" />
-    <Route path="/support/mentorship" />
-    <Route path="/support/technical-support" />
-    <Route path="/support/event-coordination" />
-    <Route path="/support/corporate-partnerships" />
-    <Route path="/support/educational-institutions" />
-    <Route path="/support/nonprofits" />
     
     {/* Project Showcase Pages */}
     <Route path="/projects/gypul" />

@@ -1,0 +1,32 @@
+/* Small moving pieces under a page's heading (Instruments.tsx). Decoration only. They carry no data: the one real
+   number is the founding year on the About timeline. Workbench theme colours; still for reduced motion. */
+.wb-inst { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0.25rem 0 1.5rem; color: var(--accent); overflow: visible; }
+.wb-inst text { fill: currentColor; font: 500 10px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing: 0.08em; opacity: 0.8; }
+.wb-inst .faint { stroke: currentColor; opacity: 0.3; fill: none; }
+.wb-inst .line { stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wb-inst .dot { fill: currentColor; }
+
+/* About: the rule fills from 2022 to today, once, then the "today" mark keeps a slow pulse. */
+.wb-inst--timeline .fill { stroke-dasharray: 1; stroke-dashoffset: 1; animation: wb-inst-draw 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s forwards; }
+.wb-inst--timeline .now { opacity: 0; animation: wb-inst-show 0.4s ease 2.4s forwards, wb-inst-pulse 2.4s ease-in-out 2.8s infinite; }
+
+/* Programs: a trace that keeps running, like a scope left on. */
+.wb-inst--trace .line { stroke-dasharray: 0.35 0.65; animation: wb-inst-run 3.2s linear infinite; }
+.wb-inst--trace .ghost { stroke: currentColor; stroke-width: 1.5; fill: none; opacity: 0.22; }
+
+/* Support: a pulse goes from one end to the other and back. */
+.wb-inst--link .pulse { animation: wb-inst-travel 3.6s ease-in-out infinite; }
+.wb-inst--link .ring { fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+@keyframes wb-inst-draw { to { stroke-dashoffset: 0; } }
+@keyframes wb-inst-show { to { opacity: 1; } }
+@keyframes wb-inst-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+@keyframes wb-inst-run { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes wb-inst-travel { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(248px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-inst--timeline .fill { animation: none; stroke-dashoffset: 0; }
+  .wb-inst--timeline .now { animation: none; opacity: 1; }
+  .wb-inst--trace .line { animation: none; stroke-dasharray: none; }
+  .wb-inst--link .pulse { animation: none; transform: translateX(124px); }
+}

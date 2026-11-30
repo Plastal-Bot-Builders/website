@@ -279,6 +279,47 @@ nav a {
   box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
+/* The theme switch in the menu (phones and tablets): a label, and a pill holding both choices with the current one
+   lit. Each half is 40 px tall, for a thumb. */
+.theme-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem 0 0.25rem;
+  border-top: 1px solid var(--header-border);
+}
+.theme-switch__label { font-size: 0.875rem; letter-spacing: 0.04em; opacity: 0.7; }
+.theme-switch__track {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--header-border);
+  border-radius: 999px;
+}
+.theme-switch__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.875rem;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: color .2s ease, background-color .2s ease, opacity .2s ease, box-shadow .2s ease;
+}
+.theme-switch__option:hover { opacity: 1; }
+.theme-switch__option.is-on {
+  opacity: 1;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
 /* 7) Buttons */
 .custom-button {
   background-color: var(--btn-bg);
@@ -367,6 +408,10 @@ nav a {
 .border-initial { border-color: var(--card-border-initial) !important; }
 .hover-border-accent:hover { border-color: var(--accent) !important; }
 .bg-accent { background-color: var(--accent) !important; }
+/* .bg-accent is !important, so its hover shade has to be too, or "bg-accent hover:bg-accent-hover" never changes.
+   (The accent colour's other class names come from tailwind.config.js.) */
+.hover\:bg-accent-hover:hover,
+.hover\:bg-accent-dark:hover { background-color: var(--accent-dark) !important; }
 .on-accent { color: var(--btn-text) !important; }
 
 .logo { height: 150px; width: 150px; }
@@ -403,12 +448,15 @@ nav a {
    They sit before .interactive-card on purpose, so a card that also carries one keeps its own border. */
 .border-surface-border { border-color: var(--surface-border); }
 .bg-surface-border { background-color: var(--surface-border); }
-/* The two fill names (bg-surface, bg-surface-hover-bg) take effect only inside a card, where they make the small
-   inset tiles and icon discs the pages meant, like the tiles in the home page's cards. On the page itself they
-   stay see-through, as they always were: about forty whole sections carry them, and filling those would turn
-   open text into flat slabs. */
-.interactive-card .bg-surface { background-color: var(--surface-bg); }
-.interactive-card .bg-surface-hover-bg { background-color: var(--surface-hover-bg); }
+/* The two fill names (bg-surface, bg-surface-hover-bg) take effect where the pages meant a box: inside a card
+   (small inset tiles and icon discs), and on any block that is rounded, because a rounded, padded block IS a
+   panel. While those panels were see-through their padding looked like a stray indent: the text sat 16 to 24 px
+   to the right of its heading for no visible reason (Fred, 30 Nov 2026). Plain unrounded sections that carry the
+   names stay see-through, as they always were. */
+.interactive-card .bg-surface,
+.bg-surface:is(.rounded, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-full) { background-color: var(--surface-bg); }
+.interactive-card .bg-surface-hover-bg,
+.bg-surface-hover-bg:is(.rounded, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-full) { background-color: var(--surface-hover-bg); }
 .interactive-card .bg-surface-hover-bg\/30 { background-color: color-mix(in srgb, var(--surface-hover-bg) 30%, transparent); }
 
 
@@ -544,6 +592,20 @@ nav a {
 
 .animate-float {
     animation: float-rotate 4s ease-in-out infinite;
+}
+
+/* Page columns. The header bar and most sections are exactly 80rem wide, with the page gutter outside them.
+   Some pages (Support, Programs, Projects, Research, the membership form) put the gutter padding INSIDE their
+   max-w-7xl column instead, which made their content 1 to 2 rem narrower on each side than the header bar on wide
+   screens, so the whole page sat indented under it (Fred, 30 Nov 2026). A column that carries its own gutter may
+   be wider by that gutter, which makes its content 80rem again and lines it up with the header bar. Not the
+   header bar and footer themselves: their padding is inside their own surface on purpose. */
+#main-content .max-w-7xl.mx-auto.px-4:not(.site-header__bar):not(footer *) { max-width: calc(80rem + 2rem); }
+@media (min-width: 640px) {
+  #main-content .max-w-7xl.mx-auto.sm\:px-6:not(.site-header__bar):not(footer *) { max-width: calc(80rem + 3rem); }
+}
+@media (min-width: 1024px) {
+  #main-content .max-w-7xl.mx-auto.lg\:px-8:not(.site-header__bar):not(footer *) { max-width: calc(80rem + 4rem); }
 }
 
 /* Frosted, theme-aware panel used by 3D showcase pages so text stays
@@ -888,6 +950,106 @@ a:focus-visible, button:focus-visible {
 .story-hero__body { position: relative; padding: clamp(1.25rem, 4vw, 2.5rem); color: #fff; }
 .story-hero__body .type-h1,
 .story-hero__body .type-h2 { color: #fff; }
+
+/* --- Programmes: completed and planned must never look alike --- */
+/* The state of a programme. Completed is a filled dot; planned is an empty ring on a dashed outline. The words
+   stay in the page's own text colour, so they read in both themes. */
+.programme-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.programme-status::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.programme-status--completed {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.programme-status--completed::before { background: var(--accent); }
+.programme-status--planned { border: 1px dashed color-mix(in srgb, var(--text) 55%, transparent); }
+.programme-status--planned::before { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text) 60%, transparent); }
+/* Over a photograph (a story hero) the words are white in both themes, on a darker plate so they hold on any picture. */
+.story-hero__body .programme-status { color: #fff; }
+.story-hero__body .programme-status--completed {
+  background: color-mix(in srgb, var(--accent) 28%, rgba(0, 0, 0, 0.55));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 80%, transparent);
+}
+
+/* The two links under the page's introduction that jump to each group. */
+.programme-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding-right: 0.9rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+}
+.programme-jump:hover { text-decoration: underline; }
+
+/* A planned programme: an outline with nothing filled in, because nothing has happened yet. */
+.programme-plan {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1.5px dashed color-mix(in srgb, var(--text) 40%, transparent);
+  border-radius: var(--radius-lg);
+}
+
+/* Sessions that were run but have no page yet: date on the left, what it was on the right. */
+.programme-also { border-top: 1px solid var(--surface-border); }
+.programme-also li {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 11rem) 1fr;
+  gap: 0.5rem 1.5rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--surface-border);
+}
+.programme-also__when { font-size: 0.875rem; font-weight: 600; opacity: 0.8; }
+@media (max-width: 520px) {
+  .programme-also li { grid-template-columns: 1fr; }
+}
+
+/* A programme's sessions, in order: each is a row with what was taught and that day's photographs. */
+.session-number {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+.session-mode {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 0.3rem 0.55rem;
+  border-radius: 999px;
+  color: var(--text);
+}
+.session-mode--online { border: 1px dashed color-mix(in srgb, var(--text) 55%, transparent); }
+.session-mode--in-person {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
+}
 
 /* --- Pull quote --- */
 .pull-quote {

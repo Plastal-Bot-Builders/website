@@ -15,15 +15,13 @@ const quickLinks = [
 const programLinks = [
   { to: '/programs', label: 'Programs' },
   { to: '/membershipform', label: 'Become a Member' },
-  { to: '/support/mentorship', label: 'Mentorship' },
-  { to: '/support/technical-support', label: 'Volunteer' },
+  { to: '/support#volunteer', label: 'Volunteer or mentor' },
 ];
 
 const supportLinks = [
   { to: '/support', label: 'Support Us' },
-  { to: '/support/donations', label: 'Donate' },
-  { to: '/support/sponsorships', label: 'Sponsorships' },
-  { to: '/support/corporate-partnerships', label: 'Partnerships' },
+  { to: '/support#partner', label: 'Sponsor or partner' },
+  { to: '/support#equipment', label: 'Give equipment' },
 ];
 
 const socials = [

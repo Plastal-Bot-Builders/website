@@ -113,6 +113,13 @@ html[data-workbench] #main-content :is(.interactive-card, .glass-card) :not(.int
   color: var(--accent);
   pointer-events: none;
 }
+/* Stacked hero (phones, small tablets): the ring is a circle as wide as the screen but the picture is wide and
+   short, so the ring stood 55 px proud above and below it, across the buttons above and the status line below. The
+   stage now takes the ring's own height and centres the picture in it. Side by side, nothing sits above or below. */
+@media (max-width: 767px) {
+  .wb-hero-stage { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; }
+  .wb-radar { width: 100%; }
+}
 .wb-radar-ring { fill: none; stroke: currentColor; stroke-width: 1; opacity: 0.32; }
 .wb-radar-tick { stroke: currentColor; stroke-width: 1; opacity: 0.45; }
 .wb-radar-sweep { transform-origin: 200px 200px; animation: wb-turn 7s linear infinite; }
@@ -182,6 +189,16 @@ html[data-workbench] #main-content :is(.legal-hero, .legal-toc, .legal-doc, sect
 html[data-workbench] #main-content .surface.border:not(.interactive-card *):not(.wb-sheet *) {
   background-image: var(--wb-sheet-images);
   background-size: var(--wb-sheet-sizes);
+}
+
+/* Loose panels: a rounded block with one of the surface fill names that is not a card (App.css gives it its
+   fill). In the workbench it is a sheet like the cards: the same soft light and grain, and a quiet outline drawn
+   inside the box so its size doesn't change. */
+html[data-workbench] #main-content :is(.bg-surface, .bg-surface-hover-bg):is(.rounded-lg, .rounded-xl, .rounded-2xl):not(.interactive-card):not(.interactive-card *) {
+  background-color: var(--surface-bg);
+  background-image: var(--wb-sheet-images);
+  background-size: var(--wb-sheet-sizes);
+  box-shadow: inset 0 0 0 1px var(--surface-border);
 }
 
 /* ---------- quiet lines you can still see (dark mode) ---------- */
@@ -320,6 +337,132 @@ html.dark[data-workbench] :is(input, textarea, select) {
   }
 }
 
+/* ---------- what follows the scroll (workbenchScroll.ts writes the numbers) ---------- */
+/* The scroll light. A soft light travels down both edges of the sheet as the page scrolls; on the left ruler a
+   pointer with a percentage rides with it, and a line behind the pointer shows how far you have come. It lies on
+   the sheet, under the cards, so glass cards pick it up and nothing on top of them is tinted. --wb-y is the
+   pointer's height in px, --wb-at the same thing from 0 to 1. Brighter while the page is moving. */
+.wb-scrollmark {
+  --wb-y: 16px;
+  --wb-at: 0;
+  --wb-glow: 34%;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+html:not(.dark) .wb-scrollmark { --wb-glow: 40%; } /* orange on cream is quieter than mint on navy */
+.wb-scrollmark > * { position: absolute; top: 0; will-change: transform; }
+/* Fred, 30 Nov 2026: "remove this and leave the one that is on the right side" (of the left pointer, its percentage
+   and its line). Only the light on the right edge stays; the left pieces are kept in the markup but not shown. */
+.wb-scrollmark__trail, .wb-scrollmark__tick, .wb-scrollmark__glow--left { display: none; }
+.wb-scrollmark__glow {
+  width: min(22vw, 300px);
+  height: 520px;
+  margin-top: -260px;
+  transform: translate3d(0, var(--wb-y), 0);
+  opacity: 0.6;
+  transition: opacity 0.5s ease;
+}
+.wb-scrollmark__glow--left {
+  left: 0;
+  background: radial-gradient(ellipse 100% 50% at 0% 50%,
+    color-mix(in srgb, var(--accent) var(--wb-glow), transparent) 0%,
+    color-mix(in srgb, var(--accent) calc(var(--wb-glow) * 0.35), transparent) 38%,
+    transparent 72%);
+}
+.wb-scrollmark__glow--right {
+  right: 0;
+  background: radial-gradient(ellipse 100% 50% at 100% 50%,
+    color-mix(in srgb, var(--accent) var(--wb-glow), transparent) 0%,
+    color-mix(in srgb, var(--accent) calc(var(--wb-glow) * 0.35), transparent) 38%,
+    transparent 72%);
+}
+/* How far you have come: a line down the left edge that ends at the pointer and fades out above it. */
+.wb-scrollmark__trail {
+  left: 0;
+  width: 3px;
+  height: 100%;
+  transform: translate3d(0, calc(var(--wb-y) - 100%), 0);
+  background: linear-gradient(to bottom, transparent 35%, var(--accent));
+  opacity: 0.7;
+}
+.wb-scrollmark__tick {
+  left: 0;
+  width: 26px;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 0 2px 2px 0;
+  background: var(--accent);
+  box-shadow: 0 0 14px 1px color-mix(in srgb, var(--accent) 70%, transparent);
+  transform: translate3d(0, var(--wb-y), 0);
+}
+.wb-scrollmark__tick span {
+  position: absolute;
+  left: 32px;
+  top: 50%;
+  padding: 3px 7px;
+  border-radius: 999px;
+  translate: 0 -50%;
+  font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--surface-bg) 86%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+  opacity: 0.75;
+  transition: opacity 0.4s ease;
+}
+.wb-scrollmark--live .wb-scrollmark__glow,
+.wb-scrollmark--live .wb-scrollmark__tick span { opacity: 1; }
+/* The percentage needs about 70 px of bare sheet beside the page's column: there from 1440 px wide. Below that the
+   pointer is shorter too, so it stays in the page's own margin. */
+@media (max-width: 1439px) {
+  .wb-scrollmark__tick { width: 16px; }
+  .wb-scrollmark__tick span { display: none; }
+}
+/* Phones: the page's margin is 16 px, so the pointer fits inside it and the light is wider, to show behind the
+   parts of the page that are not cards. */
+@media (max-width: 639px) {
+  .wb-scrollmark__tick { width: 12px; }
+  .wb-scrollmark__glow { width: 46vw; height: 440px; margin-top: -220px; }
+}
+
+/* Photographs keep their own colours (Fred: "Don't tint the images", 30 Nov 2026). They only slide, and only
+   through their own spare picture: a photo that is taller than its frame has picture hidden above and below, and
+   --wb-pan (px, from workbenchScroll.ts) brings it into view as the page scrolls. Nothing is enlarged. --wb-ox and
+   --wb-oy are where the page aimed the picture to begin with. !important because some pages aim a photo with an
+   inline style (the Geneva photo on the home page), which would otherwise win. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-workbench] #main-content img[data-wb-slide='pan'] {
+    object-position: var(--wb-ox, 50%) calc(var(--wb-oy, 50%) + var(--wb-pan, 0px)) !important;
+  }
+}
+
+/* The footer comes into view in pieces: its columns rise into place one after another (the last one travels
+   furthest) and the whole footer fades in from nothing. Clipped, so the lowered columns never add to the page's
+   length. --wb-foot goes 0 to 1 and stays at 1 if the script never runs. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-workbench] #main-content .site-footer { overflow: clip; --wb-rise: 1; }
+  html[data-workbench] #main-content .site-footer > * { opacity: var(--wb-foot, 1); }
+  html[data-workbench] #main-content .site-footer > * > * {
+    transform: translateY(calc((1 - var(--wb-foot, 1)) * var(--wb-rise) * 120px));
+    will-change: transform;
+  }
+  html[data-workbench] #main-content .site-footer > * > .grid { transform: none; }
+  html[data-workbench] #main-content .site-footer > * > .grid > * {
+    transform: translateY(calc((1 - var(--wb-foot, 1)) * var(--wb-rise) * (120px + var(--wb-i, 0) * 60px)));
+    will-change: transform;
+  }
+  html[data-workbench] #main-content .site-footer > * > .grid > :nth-child(2) { --wb-i: 1; }
+  html[data-workbench] #main-content .site-footer > * > .grid > :nth-child(3) { --wb-i: 2; }
+  html[data-workbench] #main-content .site-footer > * > .grid > :nth-child(4) { --wb-i: 3; }
+}
+@media (max-width: 767px) {
+  html[data-workbench] #main-content .site-footer { --wb-rise: 0.5; } /* stacked columns: a shorter rise */
+}
+
 /* ---------- small and touch screens ---------- */
 /* Phones: the glass cards lose their blur. It is light enough to be almost invisible over this grid, but every
    blurred plate makes the phone redraw what is behind it on each scroll frame, and on modest Android phones that
@@ -335,6 +478,22 @@ html.dark[data-workbench] :is(input, textarea, select) {
   html.dark[data-workbench] .site-header__bar {
     -webkit-backdrop-filter: blur(10px) saturate(160%);
     backdrop-filter: blur(10px) saturate(160%);
+  }
+}
+/* Phones: a button is as wide as its words, and sits at the start of the line. Stretched from edge to edge, two
+   of them stacked read as two slabs (Fred, 30 Nov 2026: "just enough for what the text inside needs"). A little
+   less padding too, so a pair fits side by side; still 44 px tall for a thumb. */
+@media (max-width: 639px) {
+  html[data-workbench] #main-content :is(.custom-button, .custom-button--ghost) { padding: 9px 16px; font-size: 15px; }
+  html[data-workbench] #main-content :is(.custom-button, .custom-button--ghost):is(.w-full, .block) { width: auto; }
+  html[data-workbench] #main-content .flex-col:not(.items-center):not(.items-end) > :is(.custom-button, .custom-button--ghost) { align-self: flex-start; }
+  html[data-workbench] #main-content .grid > :is(.custom-button, .custom-button--ghost) { justify-self: start; }
+  /* A group that holds nothing but buttons (stacked on phones, a row on wider screens): the buttons sit side by
+     side where they fit and wrap where they don't, and a group the page centres stays centred. */
+  html[data-workbench] #main-content .flex-col:has(> :is(.custom-button, .custom-button--ghost)):not(:has(> :not(.custom-button, .custom-button--ghost))) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
   }
 }
 /* Touch screens have no hover: after a tap the card would stay lifted until the next tap somewhere else. */

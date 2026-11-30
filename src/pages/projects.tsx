@@ -75,11 +75,11 @@ export default function ProjectsPage(): JSX.Element {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
           <FadeContent blur={true} duration={1000} easing="ease-out" initialOpacity={0}>
-            <header className="mb-10 lg:mb-12">
-              <h1 className="type-h1 mb-3">
+            <header className="mb-10 lg:mb-12 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-3 lg:items-end">
+              <h1 className="type-h1 lg:col-span-7">
                 <span className="text-hex">Our</span> Projects
               </h1>
-              <p className="type-body max-w-2xl">
+              <p className="type-body lg:col-span-5">
                 Explore hands-on projects from Plastal-Bot Builders — student showcases, open-source designs and classroom-ready builds.
               </p>
             </header>

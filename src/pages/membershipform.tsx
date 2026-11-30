@@ -277,7 +277,7 @@ const MembershipForm: React.FC = () => {
             <StyledThemeProvider theme={styledTheme}>
                 <section className="scroll-smooth focus:scroll-auto">
                     <Header />
-                    <div ref={(el) => el && sectionRef.current.push(el)} className="max-w-7xl mx-auto px-4 ">
+                    <div ref={(el) => el && sectionRef.current.push(el)} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ">
                         <h1
                             className="mb-4 type-h1 pt-8">
                             <span className="text-hex "> Membership </span>  Application Form

@@ -52,9 +52,15 @@ const VERIFIED_FACTS = {
       'Finalist Team, AI for Good Robotics Competition, AI for Good Global Summit, Geneva, Switzerland, July 2026',
     countryRepresented: 'Zambia',
   },
+  // The bootcamp's facts are from the certificate handed out on its last day and from our Facebook posts of May to
+  // July 2025. "Run with the CBU Robotics Club" stood here until 30 Nov 2026; neither record shows it, so it is out
+  // until confirmed.
   programmes: [
-    'Spike Prime Robotics Bootcamp — a 6-week hands-on LEGO Spike Prime bootcamp run with the CBU Robotics Club',
-    'Introduction to Robotics and Programming Workshop — an entry-level workshop covering electronics, Tinkercad simulation and Arduino programming',
+    'LEGO SPIKE Prime Robotics Bootcamp — a free six-week bootcamp for ages 10 to 16, run from 31 May to 12 July 2025 at the American Corner, Copperbelt University, Kitwe',
+    'Introduction to Robotics and Programming Workshop — a three-day entry-level workshop in May 2024 covering electronics, Tinkercad simulation and Arduino programming',
+  ],
+  programmesPlanned: [
+    '5-Day Robotics & AI Bootcamp — planned for 2027; dates and venue not set',
   ],
   projects: [
     'RoboCore — a robot kit and coding app for young makers, made in Zambia (RoboCore V2 is a prototype)',
@@ -70,7 +76,7 @@ const VERIFIED_FACTS = {
     'MTN Zambia',
     'Zamtel',
     'KoBold Metals',
-    'Absa Bank Zambia',
+    'Zanaco',
     'E-Mark',
     'EO Robotics Lab',
     'Government of Zambia',
@@ -242,7 +248,7 @@ const ROUTES = [
       },
       {
         q: 'Who supported the team’s journey to Switzerland?',
-        a: 'Zambian organisations including MTN Zambia, Zamtel, KoBold Metals, Absa Bank Zambia, E-Mark, EO Robotics Lab and the Government of Zambia supported the team, alongside international robotics partners including Mr. Chandra Polisetty, Technicbots (FTC 8565), Sounder Bots (FTC 23270) and The Spartabots (FRC 2976).',
+        a: 'Zambian organisations including MTN Zambia, Zamtel, KoBold Metals, Zanaco, E-Mark, EO Robotics Lab and the Government of Zambia supported the team, alongside international robotics partners including Mr. Chandra Polisetty, Technicbots (FTC 8565), Sounder Bots (FTC 23270) and The Spartabots (FRC 2976).',
       },
     ],
   },
@@ -327,37 +333,138 @@ const ROUTES = [
     path: '/programs',
     priority: '0.9',
     changefreq: 'monthly',
-    title: 'Robotics Programmes & STEM Workshops — Plastal-Bot Builders',
+    title: 'Robotics Programmes: What We Have Run and What Is Planned — Plastal-Bot Builders',
     description:
-      'Hands-on robotics bootcamps and STEM workshops from Plastal-Bot Builders, covering LEGO Spike Prime, Arduino, electronics, CAD, 3D printing and programming for young learners in Zambia.',
+      'The robotics programmes Plastal-Bot Builders has run in Zambia, each with its own record, including the six-week LEGO SPIKE Prime Robotics Bootcamp of 2025, and the programmes planned next.',
+    image: '/resources/SpikePrime/web/challenge-testing-together.jpg',
+    imageAlt: 'Four learners lean over a table to watch their LEGO SPIKE Prime robot between two laptops.',
     breadcrumb: [{ name: 'Programmes', path: '/programs' }],
     body: {
-      h1: 'Robotics programmes and STEM workshops',
+      h1: 'Our programmes',
       summary:
-        'Plastal-Bot Builders runs hands-on robotics and programming programmes for young people in Zambia, from entry-level workshops through to multi-week bootcamps and competition preparation.',
+        'Plastal-Bot Builders runs hands-on robotics and programming programmes for young people in Zambia. This page lists the programmes that have been completed, each with its own record, separately from the ones that are only planned.',
       sections: [
-        { h2: 'Our programmes', list: VERIFIED_FACTS.programmes },
+        { h2: 'Programmes we have run', list: VERIFIED_FACTS.programmes },
+        { h2: 'Planned', list: VERIFIED_FACTS.programmesPlanned },
+      ],
+    },
+    schema: ['CollectionPage'],
+    faq: [
+      {
+        q: 'What robotics programmes has Plastal-Bot Builders run?',
+        a: 'Two programmes have their own record: the LEGO SPIKE Prime Robotics Bootcamp, a free six-week bootcamp for ages 10 to 16 run from 31 May to 12 July 2025 at the American Corner, Copperbelt University, in Kitwe; and the Introduction to Robotics and Programming Workshop, a three-day entry-level workshop held in May 2024. Plastal-Bot Builders has also run school workshops, including a SPIKE Prime workshop at Valley View Combined School on 28 March 2025.',
+      },
+      {
+        q: 'What programmes are planned?',
+        a: 'A 5-Day Robotics & AI Bootcamp is planned for 2027. Its dates and venue are not set yet. People can register their interest by WhatsApp or email.',
+      },
+      {
+        q: 'Where are the programmes held?',
+        a: 'Past programmes were held at the American Corner at the Copperbelt University in Kitwe and in schools.',
+      },
+    ],
+  },
+
+  {
+    path: '/programs/spike-prime-bootcamp',
+    priority: '0.8',
+    changefreq: 'yearly',
+    title: 'LEGO SPIKE Prime Robotics Bootcamp 2025: The Record — Plastal-Bot Builders',
+    description:
+      'The record of the free six-week LEGO SPIKE Prime Robotics Bootcamp for ages 10 to 16, run by Plastal-Bot Builders from 31 May to 12 July 2025 at the American Corner, Copperbelt University, Kitwe.',
+    image: '/resources/SpikePrime/web/challenge-testing-together.jpg',
+    imageAlt: 'Four learners lean over a table to watch their LEGO SPIKE Prime robot between two laptops.',
+    breadcrumb: [
+      { name: 'Programmes', path: '/programs' },
+      { name: 'LEGO SPIKE Prime Robotics Bootcamp', path: '/programs/spike-prime-bootcamp' },
+    ],
+    body: {
+      h1: 'LEGO SPIKE Prime Robotics Bootcamp',
+      summary:
+        'Plastal-Bot Builders ran a free six-week robotics bootcamp for learners aged 10 to 16 from 31 May to 12 July 2025 at the American Corner, Copperbelt University, in Kitwe, Zambia. Learners built and programmed LEGO Education SPIKE Prime robots, with an online lesson on Fridays and an in-person session on Saturdays.',
+      sections: [
         {
-          h2: 'What learners cover',
-          p: 'Programmes cover robotics fundamentals, electronics and circuit simulation, CAD modelling and 3D printing, programming with Python and Arduino, computer vision basics, and team-based problem solving.',
+          h2: 'How it was set up',
+          p: 'Registration was free and closed on 25 May 2025. Online lessons ran on Fridays from 2 to 4 pm on Google Meet, and in-person sessions ran on Saturdays at the American Corner. The SPIKE Prime kits were bought with about US$2,000 raised in 2024 with the help of fundraising partners including Technicbots.',
+        },
+        {
+          h2: 'Session by session',
+          list: [
+            'Meet the kit (Saturday 31 May): building the first robots and beginning to program them',
+            'Making it move: driving straight and making turns',
+            'How robots sense (online lesson on 13 June): the colour, distance and touch sensors',
+            'Loops and logic (online lesson on 27 June): loops, conditions, sound and reacting to sensors',
+            'Ready for the challenge: advanced movement and the last lessons before competition day',
+          ],
+        },
+        {
+          h2: 'The Scavenger Hunt Challenge',
+          p: 'The bootcamp ended on 12 July 2025 with the Scavenger Hunt Challenge: teams built and programmed robots to follow lines, pick up objects and carry them back to the start for points. Three judges scored the runs (Kalubwa Darius Lungénda, Aliyon Tembo and Temwani Sungubele) and Eng. Yvonne Shumba of LauncHER Engineers Hub was guest speaker. Every learner received a certificate and two were recognised as the most outstanding participants.',
+        },
+        {
+          h2: 'Who made it possible',
+          p: 'The American Corner at the Copperbelt University, part of American Spaces Zambia, hosted every in-person session. Technicbots and other fundraising partners helped pay for the kits.',
         },
       ],
     },
-    schema: ['Course'],
-    faq: [
-      {
-        q: 'What robotics programmes does Plastal-Bot Builders offer?',
-        a: 'Plastal-Bot Builders runs the Spike Prime Robotics Bootcamp — a 6-week hands-on LEGO Spike Prime programme delivered with the CBU Robotics Club — and the Introduction to Robotics and Programming Workshop, an entry-level course covering electronics, Tinkercad simulation and Arduino programming.',
-      },
-      {
-        q: 'Who can join a Plastal-Bot Builders workshop?',
-        a: 'Programmes are designed for young people, including complete beginners. Past workshops have included learners as young as six, alongside secondary school and university-age participants.',
-      },
-      {
-        q: 'Where are the workshops held?',
-        a: 'Workshops and bootcamps are delivered in schools and community venues in Lusaka and across Zambia.',
-      },
+    schema: ['Article', 'Event'],
+    article: {
+      headline: 'LEGO SPIKE Prime Robotics Bootcamp 2025: the record',
+      datePublished: '2026-11-30',
+      section: 'Programmes',
+    },
+    event: {
+      name: 'LEGO SPIKE Prime Robotics Bootcamp',
+      startDate: '2025-05-31',
+      location: { name: 'American Corner, Copperbelt University', city: 'Kitwe', country: 'ZM' },
+      description:
+        'A free six-week robotics bootcamp for learners aged 10 to 16, run by Plastal-Bot Builders from 31 May to 12 July 2025 and ending with the Scavenger Hunt Challenge.',
+    },
+  },
+
+  {
+    path: '/programs/intro-robotics-workshop',
+    priority: '0.6',
+    changefreq: 'yearly',
+    title: 'Introduction to Robotics and Programming Workshop (May 2024) — Plastal-Bot Builders',
+    description:
+      'The three-day Introduction to Robotics and Programming Workshop that Plastal-Bot Builders held in May 2024 at the American Corner, Copperbelt University: electronics, Tinkercad simulation and Arduino programming for beginners.',
+    breadcrumb: [
+      { name: 'Programmes', path: '/programs' },
+      { name: 'Introduction to Robotics and Programming Workshop', path: '/programs/intro-robotics-workshop' },
     ],
+    body: {
+      h1: 'Introduction to Robotics and Programming Workshop',
+      summary:
+        'A three-day entry-level workshop held by Plastal-Bot Builders in May 2024 at the American Corner, Copperbelt University, in Kitwe, Zambia. Learners were introduced to electronics, circuit simulation in Tinkercad and Arduino programming.',
+      sections: [],
+    },
+    schema: ['WebPage'],
+  },
+
+  {
+    path: '/programs/robotics-ai-bootcamp',
+    priority: '0.6',
+    changefreq: 'monthly',
+    title: '5-Day Robotics & AI Bootcamp (Planned for 2027) — Plastal-Bot Builders',
+    description:
+      'A hands-on week of robotics and AI that Plastal-Bot Builders is planning for 2027. Dates and venue are not set yet; register your interest by WhatsApp or email.',
+    breadcrumb: [
+      { name: 'Programmes', path: '/programs' },
+      { name: '5-Day Robotics & AI Bootcamp', path: '/programs/robotics-ai-bootcamp' },
+    ],
+    body: {
+      h1: '5-Day Robotics & AI Bootcamp (planned for 2027)',
+      summary:
+        'Plastal-Bot Builders is planning an intensive five-day robotics and AI bootcamp for 2027. It has not run yet: the dates and venue are still being set, and the programme may change. People can register their interest now by WhatsApp or email.',
+      sections: [
+        {
+          h2: 'Planned topics',
+          p: 'The plan covers robotics and electronics basics, CAD modelling, programming and an introduction to AI, computer vision and ROS 2, ending with group projects and a showcase.',
+        },
+      ],
+    },
+    schema: ['WebPage'],
   },
 
   {
@@ -689,23 +796,26 @@ const ROUTES = [
     path: '/support',
     priority: '0.7',
     changefreq: 'monthly',
-    title: 'Support Plastal-Bot Builders — Donate, Sponsor or Partner',
+    title: 'Support Plastal-Bot Builders — Sponsor, Volunteer or Give Equipment',
     description:
-      'Ways to support robotics and STEM education in Zambia: donate, sponsor a programme, volunteer as a mentor, or partner with Plastal-Bot Builders as a company, school or nonprofit.',
+      'Three ways to back robotics education in Zambia: sponsor or partner with Plastal-Bot Builders, volunteer or mentor, or give equipment. Reach the team by email or WhatsApp.',
     breadcrumb: [{ name: 'Support', path: '/support' }],
     body: {
       h1: 'Support Plastal-Bot Builders',
       summary:
-        'Plastal-Bot Builders is supported by donations, sponsorships and partnerships. Support funds robotics kits, workshop delivery and competition participation for young people in Zambia.',
+        'Plastal-Bot Builders teaches robotics and coding to young people in Zambia. There are three practical ways to help: sponsor or partner with us, volunteer or mentor, or give equipment. Each starts with a message to the team.',
       sections: [
         {
-          h2: 'Ways to support',
+          h2: 'Three ways to help',
           list: [
-            'Donate to fund robotics kits and workshop delivery',
-            'Sponsor a specific programme, workshop or competition team',
-            'Volunteer as a mentor or technical instructor',
-            'Partner with us as a company, school or nonprofit organisation',
+            'Sponsor or partner: companies, schools and organisations can back a workshop, host a session or support a competition team. There are no fixed packages.',
+            'Volunteer or mentor: engineers, teachers, students and makers can help run a workshop, mentor a team or teach a skill.',
+            'Give equipment: laptops, robotics kits, components and tools, working or repairable.',
           ],
+        },
+        {
+          h2: 'Reach us',
+          list: ['Email plastalbotbuilders@gmail.com', 'WhatsApp +260 975 608103', 'Lusaka, Zambia'],
         },
       ],
     },
@@ -713,11 +823,11 @@ const ROUTES = [
     faq: [
       {
         q: 'How can I support Plastal-Bot Builders?',
-        a: 'You can donate, sponsor a specific programme or competition team, volunteer as a mentor, or partner with Plastal-Bot Builders as a company, school or nonprofit. Contact plastalbotbuilders@gmail.com to discuss support.',
+        a: 'You can sponsor or partner with us as a company, school or organisation, volunteer or mentor, or give equipment such as laptops, robotics kits and tools. Email plastalbotbuilders@gmail.com or message us on WhatsApp to start.',
       },
       {
-        q: 'What does a donation pay for?',
-        a: 'Donations fund robotics kits and components, workshop delivery in schools and communities, and participation in national and international robotics competitions.',
+        q: 'Can I donate money online?',
+        a: 'Not yet. Plastal-Bot Builders is not set up to take money online. If you would like to fund something specific, such as a workshop or a competition team, talk to us about sponsoring it.',
       },
     ],
   },

@@ -172,9 +172,10 @@ const DavidProfile: React.FC = () => {
                                     <h3 className="text-lg sm:text-xl font-bold mb-4 title text-center">
                                         <DecryptedText text="Impact Metrics" />
                                     </h3>
-                                    <div className="space-y-3">
+                                    {/* The figures share the card's height, so the card ends level with the story beside it. */}
+                                    <div className="grid gap-3 lg:h-[calc(100%-2.75rem)]" style={{ gridAutoRows: '1fr' }}>
                                         {impactStats.map((stat, idx) => (
-                                            <div key={idx} className="p-3 rounded-lg text-center" 
+                                            <div key={idx} className="p-3 rounded-lg text-center flex flex-col justify-center" 
                                                 style={{
                                                     backgroundColor: 'var(--surface-bg)',
                                                     border: '1px solid var(--surface-border)'
@@ -285,9 +286,11 @@ const DavidProfile: React.FC = () => {
                 <FadeContent blur={true} duration={1000} easing="ease-out" initialOpacity={0} delay={300}>
                     <section className="w-full px-4 sm:px-6 lg:px-8 py-6 lg:py-12">
                         <div className="max-w-7xl mx-auto">
-                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                            {/* 3:2, not half and half: the story is long and the qualities are short, and at equal widths the
+                                qualities card stood half empty. */}
+                            <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 sm:gap-6">
                                 {/* Impact Story */}
-                                <div className="interactive-card p-6 sm:p-8">
+                                <div className="lg:col-span-3 interactive-card p-6 sm:p-8">
                                     <div className="flex items-center gap-3 mb-4">
                                         <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-accent flex items-center justify-center text-white flex-shrink-0">
                                             <FaHandshake className="text-lg sm:text-xl" />
@@ -313,7 +316,7 @@ const DavidProfile: React.FC = () => {
                                 </div>
 
                                 {/* Qualities Card */}
-                                <div className="interactive-card p-6 sm:p-8">
+                                <div className="lg:col-span-2 interactive-card p-6 sm:p-8">
                                     <div className="flex items-center gap-3 mb-4">
                                         <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-accent flex items-center justify-center text-white flex-shrink-0">
                                             <FaLightbulb className="text-lg sm:text-xl" />

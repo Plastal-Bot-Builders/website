@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useTheme } from '../../theme/ThemeProvider';
 import './Workbench.css';
+import { startWorkbenchScroll } from './workbenchScroll';
 
 /**
  * The Plastal-Bot site's background: an engineer's workbench. A measured grid (a bolder line every fifth), rulers
@@ -9,7 +10,8 @@ import './Workbench.css';
  *
  * It also switches on the workbench details in Workbench.css for the pages it sits behind: sheet numbers and a
  * ruler line on section headings, the measured size on cards, a meter that fills under each counted number
- * when it is seen, and the glint that follows the pointer across glass plates.
+ * when it is seen, and the glint that follows the pointer across glass plates. What follows the scroll (the mark
+ * on the ruler, the footer's reveal, photographs sliding in their frames) is in workbenchScroll.ts.
  * Our own drawing, in the spirit of technical grids and instrument screens; no third-party artwork.
  */
 
@@ -23,6 +25,7 @@ const pad4 = (n: number) => ('0000' + Math.max(0, Math.round(n))).slice(-4);
 
 const WorkbenchGrid: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const markRef = useRef<HTMLDivElement>(null);
   const { resolvedTheme } = useTheme();
 
   // ---- the canvas: grid, rulers, crosshair
@@ -259,11 +262,24 @@ const WorkbenchGrid: React.FC = () => {
     };
   }, []);
 
+  // ---- what follows the scroll: the mark on the ruler, the footer's reveal, photographs sliding in their frames
+  useEffect(() => startWorkbenchScroll(markRef.current), []);
+
   return (
     <>
       {/* The sheet itself: paper grain under the drawn grid (Workbench.css). */}
       <div className="wb-paper" aria-hidden="true" />
       <canvas ref={canvasRef} className="wb-grid" aria-hidden="true" />
+      {/* The scroll light: a glow on both edges, and a pointer with a percentage on the left ruler
+          (workbenchScroll.ts sets where it is). */}
+      <div ref={markRef} className="wb-scrollmark" aria-hidden="true">
+        <i className="wb-scrollmark__trail" />
+        <i className="wb-scrollmark__glow wb-scrollmark__glow--left" />
+        <i className="wb-scrollmark__glow wb-scrollmark__glow--right" />
+        <b className="wb-scrollmark__tick">
+          <span />
+        </b>
+      </div>
     </>
   );
 };

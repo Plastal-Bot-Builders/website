@@ -7,7 +7,7 @@ import { asset } from '../utils/asset';
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
-  const { resolvedTheme, toggle } = useTheme();
+  const { resolvedTheme, toggle, setTheme } = useTheme();
 
   const navLinks = [
     { path: '/', label: '.home( )' },
@@ -117,15 +117,36 @@ const Header: React.FC = () => {
               </div>
             ))}
 
-            {/* Theme Toggle (mobile) */}
-            <button
-              type="button"
-              onClick={() => { toggle(); setIsMenuOpen(false); }}
-              className="w-full text-left theme-toggle"
-              aria-label="Toggle theme"
-            >
-              Theme: {resolvedTheme === 'dark' ? 'Dark 🌙' : 'Light ☀️'}
-            </button>
+            {/* Theme (menu): a two-way switch showing both choices, with the current one lit. The menu stays open
+                so the change is seen. Drawn icons, not emoji: emoji look different on every phone. */}
+            <div className="theme-switch" role="group" aria-label="Theme">
+              <span className="theme-switch__label">Theme</span>
+              <div className="theme-switch__track">
+                <button
+                  type="button"
+                  className={`theme-switch__option ${resolvedTheme === 'light' ? 'is-on' : ''}`}
+                  aria-pressed={resolvedTheme === 'light'}
+                  onClick={() => setTheme('light')}
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                  </svg>
+                  Light
+                </button>
+                <button
+                  type="button"
+                  className={`theme-switch__option ${resolvedTheme === 'dark' ? 'is-on' : ''}`}
+                  aria-pressed={resolvedTheme === 'dark'}
+                  onClick={() => setTheme('dark')}
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+                  </svg>
+                  Dark
+                </button>
+              </div>
+            </div>
 
             <div className="pt-3 pb-2">
               <Button label="Become a Member" href="/membershipform" />

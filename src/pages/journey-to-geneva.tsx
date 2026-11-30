@@ -11,6 +11,7 @@ import StoryVideo from '../components/Journey/StoryVideo';
 import MediaBento from '../components/Journey/MediaBento';
 import LogoPlate from '../components/Journey/LogoPlate';
 import PartnerCard from '../components/Journey/PartnerCard';
+import RouteMap from '../components/Journey/RouteMap';
 import {
   FaTrophy, FaFlag, FaMapMarkerAlt, FaCalendarAlt, FaRobot,
   FaHandsHelping, FaLightbulb, FaUsers, FaHeart,
@@ -82,7 +83,8 @@ const SUPPORTERS = [
   { name: 'MTN Zambia', src: `${M}/logos/mtn-logo.svg`, role: 'Sponsorship', href: 'https://www.mtn.zm' },
   { name: 'Zamtel', src: `${M}/logos/zamtel_logo.webp`, role: 'Sponsorship', href: 'https://www.zamtel.zm' },
   { name: 'KoBold Metals', src: `${M}/logos/kobold-logo.svg`, role: 'Sponsorship', href: 'https://www.koboldmetals.com' },
-  { name: 'Absa Bank Zambia', src: `${M}/logos/Absa_Logo.svg`, role: 'Sponsorship', href: 'https://www.absa.co.zm' },
+  // Zanaco, not Absa: Fred's correction, 30 Nov 2026 (the page had named the wrong bank since it went live).
+  { name: 'Zanaco', src: `${M}/logos/zanaco-logo.webp`, role: 'Sponsorship', href: 'https://www.zanaco.co.zm' },
   { name: 'E-Mark', src: `${M}/logos/E_Mark.webp`, role: 'Logistics & resources' },
   { name: 'EO Robotics Lab', src: `${M}/logos/EO_Robotics_Logo.webp`, role: 'Technical resources' },
   { name: 'Government of Zambia', src: `${M}/logos/ZambianGovernement.webp`, role: 'National support' },
@@ -181,6 +183,9 @@ const JourneyToGeneva: React.FC = () => {
           </section>
         </FadeContent>
 
+
+        {/* ---------- The route, drawn by the scroll ---------- */}
+        <RouteMap />
 
         {/* ---------- 01 Building ---------- */}
         <StoryChapter
@@ -357,8 +362,8 @@ const JourneyToGeneva: React.FC = () => {
 
           <p className="type-caption mt-6 max-w-3xl">
             Are you an organisation that would like to support the next journey?{' '}
-            <Link to="/support/sponsorships" className="text-hex font-semibold hover:underline">
-              Explore sponsorship options
+            <Link to="/support#partner" className="text-hex font-semibold hover:underline">
+              Talk to us about sponsoring
             </Link>
             .
           </p>
@@ -404,22 +409,24 @@ const JourneyToGeneva: React.FC = () => {
                 </p>
               </div>
 
-              <div className="lg:col-span-2">
+              {/* The four tiles share the column's whole height (equal rows), so the column ends level with the
+                  text beside it instead of stopping two thirds of the way down the card. */}
+              <div className="lg:col-span-2 flex flex-col">
                 <h4 className="type-h4 mb-4">What the donation unlocked</h4>
-                <ul className="grid gap-3">
+                <ul className="grid gap-3 flex-1" style={{ gridAutoRows: '1fr' }}>
                   {[
                     { Icon: FaRobot, t: 'Multiple prototypes', s: 'Build and test several robots side by side' },
                     { Icon: FaLightbulb, t: 'Design experiments', s: 'Try mechanical ideas without dismantling the working robot' },
                     { Icon: FaHandsHelping, t: 'Faster iteration', s: 'Shorter cycles between idea, build and test' },
                     { Icon: FaTrophy, t: 'A stronger robot', s: 'Our most competitive design reached the world stage' },
                   ].map(({ Icon, t, s }) => (
-                    <li key={t} className="flex items-start gap-3 p-3 rounded-lg surface border border-surface">
-                      <span className="w-9 h-9 flex-shrink-0 rounded-full bg-accent flex items-center justify-center">
-                        <Icon aria-hidden="true" className="on-accent" />
+                    <li key={t} className="flex items-center gap-4 p-4 rounded-lg surface border border-surface">
+                      <span className="w-11 h-11 flex-shrink-0 rounded-full bg-accent flex items-center justify-center">
+                        <Icon aria-hidden="true" className="on-accent text-lg" />
                       </span>
                       <span>
-                        <span className="block text-sm font-bold">{t}</span>
-                        <span className="block text-xs opacity-80 mt-0.5 leading-relaxed">{s}</span>
+                        <span className="block font-bold">{t}</span>
+                        <span className="block text-sm opacity-80 mt-0.5 leading-relaxed">{s}</span>
                       </span>
                     </li>
                   ))}
@@ -481,7 +488,7 @@ const JourneyToGeneva: React.FC = () => {
             </div>
           </article>
 
-          <p className="type-body mt-8 max-w-3xl opacity-90">
+          <p className="type-body mt-10 max-w-3xl mx-auto text-center opacity-90">
             To every mentor, team and family who sent a message, shared a design, answered a
             question or gave from their own resources: thank you. The FIRST community's habit of
             lifting other teams up is the reason a team from Lusaka stood on that stage in
