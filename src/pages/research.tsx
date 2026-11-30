@@ -9,6 +9,7 @@ import ThemedImage from '../theme/ThemedImage';
 import { StepFlow } from '../components/ui/SectionMedia';
 import { FaGithub } from 'react-icons/fa';
 import StatNumber from '../components/ui/StatNumber';
+import WheelLegStage from '../components/Research/WheelLegStage';
 
 /**
  * Research & Development: how Plastal-Bot builds robots, and the current research project, RoboCore AI (a wheel-leg
@@ -134,14 +135,18 @@ const Research: React.FC = () => (
             </div>
           </div>
 
-          {/* Meet the robot */}
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
-            <SmartImage
-              src={`${M}/rcai-anatomy.jpg`}
-              alt="The wheel-leg robot with its parts labelled: RoboCore V2 controller, MG90S hip servo, parallelogram links, DG01D-E gearmotor with encoder, 80 mm wheel"
-              className="w-full rounded-xl interactive-card lg:col-span-3"
-            />
-            <div className="lg:col-span-2">
+          {/* Meet the robot: one card. On the left the robot's stage (Research/WheelLegStage.tsx): its labelled picture,
+              or a 3D model posed by the page's scroll where that can run. It stays in the window while the card
+              scrolls past on wide screens, which needs overflow-clip (not hidden) on the card. */}
+          <div
+            className="overflow-clip wb-sheet"
+            style={{ background: 'var(--surface-bg)', border: '1px solid var(--card-border-initial)', borderRadius: 12 }}
+          >
+          <div className="grid grid-cols-1 lg:grid-cols-5">
+            <div className="lg:col-span-3">
+              <WheelLegStage />
+            </div>
+            <div className="lg:col-span-2 p-6 sm:p-8 lg:p-10">
               <h3 className="type-h3 mb-4">Meet the robot</h3>
               <dl className="space-y-3 text-sm sm:text-base">
                 <div><dt className="font-bold inline">Brain: </dt><dd className="inline">the RoboCore V2 controller, an ESP32-S3 with a motion sensor on board</dd></div>
@@ -149,12 +154,20 @@ const Research: React.FC = () => (
                 <div><dt className="font-bold inline">Wheels: </dt><dd className="inline">two DG01D-E gearmotors with encoders, on 80 mm wheels</dd></div>
                 <div><dt className="font-bold inline">Weight: </dt><dd className="inline">521 g</dd></div>
               </dl>
+              <h4 className="type-h4 mt-8 mb-3">Four poses</h4>
+              <ul className="space-y-3 text-sm sm:text-base">
+                <li><strong>Parked:</strong> motors off, resting on its tail skid.</li>
+                <li><strong>Low:</strong> up on its two wheels and balancing, legs still folded.</li>
+                <li><strong>Standing:</strong> legs part way up, its weight held over the axle.</li>
+                <li><strong>Tall:</strong> legs stretched, the body about 5.5 cm higher than in Low.</li>
+              </ul>
               <SmartImage
                 src={`${M}/rcai-poses.jpg`}
                 alt="Three side views of the robot: legs low, standing and tall"
                 className="w-full rounded-lg mt-6"
               />
             </div>
+          </div>
           </div>
 
           {/* How it learned */}

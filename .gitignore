@@ -172,5 +172,5 @@ public/resources/Geneva2026/*
 !public/resources/Logo/apple-touch-icon.png
 # /favicon.ico (16-64 px, what Google and browsers ask for first; without it the address returned the home page).
 !public/favicon.ico
-
-
+# The RoboCore AI robot's web model for the Research page (scripts/models/make_wheel_leg_glb.py writes it).
+!public/resources/Research/web/*.glb
