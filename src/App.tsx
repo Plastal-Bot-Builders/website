@@ -5,7 +5,7 @@ import './App.css';
 
 import Home from './pages/home';
 
-import { Grid } from 'react-loader-spinner';
+import SiteLoader from './components/ui/SiteLoader'; // not lazy: it shows while a page's code loads
 import { Scrollbars } from 'rc-scrollbars';
 import Chatbot from './components/Chatbot/Chatbot';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -53,28 +53,9 @@ const DavidProfile = lazy(() => import('./components/Technibots/David'));
 
 const RouteLoader: React.FC = () => {
   const location = useLocation();
-  // RoboCore has its own loader (its app icon, the gear ring spinning) in place of the site's grid.
+  // RoboCore has its own loader (its app icon, the gear ring spinning); everywhere else it is the Plastal-Bot robot.
   if (location.pathname.startsWith('/robocore')) return <RoboCoreLoader />;
-  return (
-    <div
-      className="loader-background visible"
-      role="status"
-      aria-live="polite"
-      aria-label="Page loading"
-    >
-      <div className="loader-container">
-        <Grid
-          visible={true}
-          height="80"
-          width="80"
-          color={'var(--loader-spinner, #0CFFBB)'}
-          ariaLabel="page-loading"
-          radius="12.5"
-        />
-        <span className="sr-only">Loading page content...</span>
-      </div>
-    </div>
-  );
+  return <SiteLoader />;
 };
 
 const App: React.FC = () => {
@@ -152,6 +133,8 @@ const App: React.FC = () => {
                 <Route path="/blogs/:slug" element={<StoryPage kind="blog" />} />
                 <Route path="/events/:slug" element={<StoryPage kind="event" />} />
                 <Route path="/support" element={<Support />} />
+                {/* Development only: the loading screen held still, to look at it (it is gone in a moment otherwise). */}
+                {process.env.NODE_ENV !== 'production' && <Route path="/__loader" element={<SiteLoader />} />}
                 <Route path="/programs" element={<Programs />} />
                 {/* One page per programme (list: src/data/programmes.ts). Completed ones are records of what
                     happened; the planned one says plainly that it has not run yet. */}

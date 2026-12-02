@@ -388,20 +388,8 @@ nav a {
   box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
-/* 8) Loader */
-.loader-background {
-  position: fixed;
-  inset: 0;
-  background-color: var(--loader-backdrop);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-  opacity: 0;
-  transition: opacity 0.5s ease-in-out;
-}
-.loader-background.visible { opacity: 1; }
-.loader-container { display: flex; justify-content: center; align-items: center; }
+/* 8) Loader: the site's loading screen has its own file, components/ui/SiteLoader.css (it uses the
+   --loader-backdrop and --loader-spinner colours defined above). */
 
 /* Accent utilities */
 .border-accent { border-color: var(--accent) !important; }

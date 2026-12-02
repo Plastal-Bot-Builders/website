@@ -7,6 +7,7 @@ import './App.css';
 import App from './App';
 import { ThemeProvider } from './theme/ThemeProvider';
 import Admin from './pages/admin';
+import SiteLoader from './components/ui/SiteLoader';
 
 const container = document.getElementById('root')!;
 const root = createRoot(container);
@@ -19,7 +20,7 @@ root.render(
     <HelmetProvider>
     <ThemeProvider>
       <BrowserRouter basename={basename}>
-        <Suspense fallback={<div className="loader-background visible"><div className="loader-container">Loading…</div></div>}>
+        <Suspense fallback={<SiteLoader />}>
           <Routes>
             <Route path="/admin" element={<Admin />} />
             <Route path="/*" element={<App />} />

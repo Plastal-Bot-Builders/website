@@ -1,0 +1,65 @@
+/*
+ * SiteLoader: the Plastal-Bot robot with its arrow loop turning. See SiteLoader.tsx.
+ * Colours are the theme's own loader variables from App.css (--loader-backdrop, --loader-spinner).
+ */
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  background-color: var(--loader-backdrop, #0B0A1F);
+  color: var(--loader-spinner, #0CFFBB);
+}
+/* On the workbench pages the bench is already drawn behind everything: let it show. */
+html[data-workbench] .site-loader { background-color: transparent; }
+
+.site-loader__bot {
+  width: clamp(6.5rem, 24vw, 9.5rem); /* about 150 px on a laptop, 104 px on a phone */
+  height: auto;
+  fill: currentColor;
+  overflow: visible;
+  animation: site-loader-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* A quarter turn at a time, easing in and out of each: the loop has four arrows, so every stop looks like the
+   logo again (filled and outlined arrows swap places), and it reads as a mechanism ticking, not a wheel spinning. */
+.site-loader__loop { animation: site-loader-turn 2.6s infinite; }
+@keyframes site-loader-turn {
+  0%   { transform: rotate(0deg);   animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  25%  { transform: rotate(90deg);  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  50%  { transform: rotate(180deg); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  75%  { transform: rotate(270deg); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  100% { transform: rotate(360deg); }
+}
+
+/* A blink every few seconds. */
+.site-loader__eyes { animation: site-loader-blink 3.9s infinite; }
+@keyframes site-loader-blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.12); }
+}
+
+@keyframes site-loader-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.site-loader__label {
+  margin: 0;
+  font: 500 0.8125rem/1 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.08em;
+  color: var(--text, currentColor);
+  opacity: 0.7;
+  animation: site-loader-in 0.35s ease 0.15s both;
+}
+.site-loader__cursor { color: var(--loader-spinner, currentColor); animation: site-loader-cursor 1s steps(1) infinite; }
+@keyframes site-loader-cursor { 50% { opacity: 0; } }
+
+/* Visitors who ask for less motion get the robot standing still. */
+@media (prefers-reduced-motion: reduce) {
+  .site-loader__bot, .site-loader__loop, .site-loader__eyes, .site-loader__label, .site-loader__cursor { animation: none; }
+}
