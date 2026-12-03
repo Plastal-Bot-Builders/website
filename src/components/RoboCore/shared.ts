@@ -32,7 +32,7 @@ export const ABOUT =
   'people learn engineering by building real things.';
 
 /** The RoboCore IDE's version (its pubspec.yaml), shown on the download page. */
-export const IDE_VERSION = '1.0.2';
+export const IDE_VERSION = '1.0.13';
 
 /** The IDE in the browser, published by the robocore-ide repository to GitHub Pages. */
 export const WEB_IDE = 'https://plastal-bot-builders.github.io/robocore-ide/';
