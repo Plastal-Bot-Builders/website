@@ -1,2 +1,5 @@
 # Old address of the home page. The home page is "/" (see scripts/seo/site-manifest.js).
 /home / 301
+# Addresses Google still asks for (Search Console: "Soft 404"). A real redirect tells it where they went.
+/projects/enviro-monitor /projects 301
+/resources/plastal-bot-corporate-partnership-brochure.pdf /support 301

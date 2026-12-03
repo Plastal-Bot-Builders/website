@@ -14,7 +14,7 @@
  * This script writes a real static HTML file per route containing:
  *   - a unique <title>, meta description, canonical and robots directive
  *   - Open Graph + Twitter card tags
- *   - a JSON-LD @graph (Organization, WebSite+SearchAction, BreadcrumbList and
+ *   - a JSON-LD @graph (Organization, WebSite, BreadcrumbList and
  *     page-specific types such as Article, Event, Course, FAQPage, VideoObject)
  *   - real, readable body content inside #root so a non-JS client sees the page
  *
@@ -100,11 +100,8 @@ function websiteNode() {
     url: abs('/'),
     publisher: { '@id': abs('/#organization') },
     inLanguage: 'en',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: { '@type': 'EntryPoint', urlTemplate: abs('/news?q={search_term_string}') },
-      'query-input': 'required name=search_term_string',
-    },
+    // No SearchAction: the site has no search page, and Google crawled the template address
+    // (/news?q={search_term_string}) as if it were a page.
   };
 }
 
