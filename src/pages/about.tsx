@@ -25,7 +25,7 @@ const About: React.FC = () => {
       }
     },
     { 
-      imgSrc: "/resources/founders/fred.png", 
+      imgSrc: "/resources/founders/fred-mkuna.jpg", 
       name: "Fred M'Kuna", 
       role: "Lead-Trainer",
       bio: "Fred M'kuna is a visionary leader with a passion for technology education. With over 10 years of experience in the tech industry, he co-founded Plastal-Bot Builders to empower youth through robotics and innovation.",
@@ -55,7 +55,7 @@ const About: React.FC = () => {
       }      
     },
     { 
-      imgSrc: "/resources/founders/sepo.jpeg", 
+      imgSrc: "/resources/founders/mapalo-kazembe.jpg", 
       name: "Mapalo Kazembe", 
       role: "Tech Lead Instructor",
       bio: "Sepo is a visionary leader with a passion for technology education. With over 10 years of experience in the tech industry, he co-founded Plastal-Bot Builders to empower youth through robotics and innovation.",
