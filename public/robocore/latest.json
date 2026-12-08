@@ -1,8 +1,17 @@
 {
   "schema": 1,
-  "latest": "1.0.14",
+  "latest": "1.0.15",
   "page": "https://www.plastalbotbuilders.com/robocore/download",
   "releases": [
+    {
+      "version": "1.0.15",
+      "date": "2026-12-08",
+      "new": [
+        "History, in the project menu: RoboCore saves a checkpoint each time an Upload works, and you can save your own with a note.",
+        "Compare shows what changed since a checkpoint. Go back brings it back, and what you had is saved first.",
+        "With a projects folder, the history is kept as git in each project’s folder, so GitHub Desktop or VS Code can open it too."
+      ]
+    },
     {
       "version": "1.0.14",
       "date": "2026-12-08",

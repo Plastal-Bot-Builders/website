@@ -35,7 +35,7 @@ export const ABOUT =
  * The RoboCore IDE's version (its pubspec.yaml), shown on the download page. public/robocore/latest.json must offer
  * the same one, with its notes (README.md, What's new): the build stops if they differ.
  */
-export const IDE_VERSION = '1.0.14';
+export const IDE_VERSION = '1.0.15';
 
 /** The IDE in the browser, published by the robocore-ide repository to GitHub Pages. */
 export const WEB_IDE = 'https://plastal-bot-builders.github.io/robocore-ide/';
