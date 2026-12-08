@@ -31,7 +31,10 @@ export const ABOUT =
   'Plastal-Bot Builders is a robotics education team from Zambia. We design hands-on kits and tools that help young ' +
   'people learn engineering by building real things.';
 
-/** The RoboCore IDE's version (its pubspec.yaml), shown on the download page. */
+/**
+ * The RoboCore IDE's version (its pubspec.yaml), shown on the download page. public/robocore/latest.json must offer
+ * the same one, with its notes (README.md, What's new): the build stops if they differ.
+ */
 export const IDE_VERSION = '1.0.13';
 
 /** The IDE in the browser, published by the robocore-ide repository to GitHub Pages. */

@@ -21,6 +21,11 @@
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
+# The RoboCore IDE apps ask this file whether a newer version is out (scripts/check-ide-latest.js). A school's proxy
+# may keep it for five minutes at most, so a release reaches every computer the same day it goes up.
+/robocore/latest.json
+  Cache-Control: public, max-age=300
+
 # ── Security ───────────────────────────────────────────────────────────────
 /*
   # Cloudflare already serves HTTPS and redirects HTTP; this hardens repeat visits.

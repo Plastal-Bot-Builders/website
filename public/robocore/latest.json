@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "latest": "1.0.13",
+  "page": "https://www.plastalbotbuilders.com/robocore/download",
+  "releases": [
+    {
+      "version": "1.0.13",
+      "date": "2026-12-03",
+      "new": [
+        "Ask Cog works straight away. There is nothing to set up.",
+        "Cog can answer with blocks. Look at the stack first, then press Add to my blocks (or Insert in my code)."
+      ],
+      "changed": [
+        "A fresh look: new block colours, a block list that scrolls through every category, and one Connect button in the top bar beside the board.",
+        "Upload shows a ring that turns while your project builds, fills as it uploads and ends with a tick.",
+        "Panels slide open and shut. If your computer is set to reduce motion, RoboCore keeps still."
+      ],
+      "fixed": [
+        "On the Mac, the black flash when a panel closed is gone."
+      ]
+    },
+    {
+      "version": "1.0.12",
+      "date": "2026-11-15",
+      "changed": [
+        "Project cards show a picture of your blocks, or the first lines of your C++ code."
+      ]
+    }
+  ]
+}

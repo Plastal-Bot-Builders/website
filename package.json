@@ -12,7 +12,7 @@
     "server": "npm --prefix backend run server",
     "dev": "react-scripts start",
     "generate-sitemap": "node scripts/generate-sitemap.js",
-    "prebuild": "npm run generate-sitemap && node scripts/generate-robocore-seo.js && node scripts/generate-site-seo.js",
+    "prebuild": "node scripts/check-ide-latest.js && npm run generate-sitemap && node scripts/generate-robocore-seo.js && node scripts/generate-site-seo.js",
     "postbuild": "node scripts/prerender.js"
   },
   "dependencies": {

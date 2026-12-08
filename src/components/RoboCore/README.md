@@ -62,6 +62,24 @@ attaches these files when a version tag is pushed (the `windows` and `release-as
 The names carry the version, so after a new IDE release raise `IDE_VERSION` here to the release's version (its
 `pubspec.yaml`), check the links, and deploy. `WEB_IDE` is the IDE the repository publishes to GitHub Pages.
 
+### What's new: `public/robocore/latest.json`
+
+The installed apps (Mac, Windows, Linux, Android) read this file when they start and when someone presses Check for
+updates (Settings, or About). A newer `latest` puts a banner in the app; its What's new shows the notes with Skip this
+version, Not now and Download (Update now on Windows, which installs it itself). With each release, in the same
+commit as `IDE_VERSION`:
+
+1. Set `"latest"` to the new version.
+2. Add the release at the top of `"releases"`: `"version"`, `"date"` (2026-12-10) and at least one of `"new"`,
+   `"changed"` and `"fixed"`, each a list of short sentences.
+3. Write for a learner or a teacher, not a developer: what they will notice, in their words ("Upload shows a ring…"),
+   no file names, commits or version-control words. Keep the 20 newest releases at most.
+
+`scripts/check-ide-latest.js` runs before every build and stops it when `latest` and `IDE_VERSION` differ or the
+notes are broken, so the download page and the apps never offer different versions. The apps show the notes as plain
+text, and a `page` other than the download page is refused. If the file can't be read, the apps fall back to GitHub's
+latest release (no notes; What's new then opens the download page).
+
 ## Copy
 
 The words come from the RoboCore print pieces (`COPY` in `RoboCore_Event_Branding/figma-plugin/src/02_parts.js`), so
