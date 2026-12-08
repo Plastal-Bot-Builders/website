@@ -3,3 +3,18 @@
 # Addresses Google still asks for (Search Console: "Soft 404"). A real redirect tells it where they went.
 /projects/enviro-monitor /projects 301
 /resources/plastal-bot-corporate-partnership-brochure.pdf /support 301
+# Old addresses that used to forward only inside the browser (the <Navigate> routes in src/App.tsx). Google indexed
+# some of them as pages of their own (Search Console, Dec 2026); a real redirect tells it where they went.
+/events /programs 301
+/blogs /news 301
+/support/sponsorships /support#partner 301
+/support/corporate-partnerships /support#partner 301
+/support/educational-institutions /support#partner 301
+/support/nonprofits /support#partner 301
+/support/mentorship /support#volunteer 301
+/support/technical-support /support#volunteer 301
+/support/event-coordination /support#volunteer 301
+/support/donations /support 301
+/support/fundraising /support 301
+# There is no contact page (Google found the address somewhere else); the contact details are on Support.
+/contact /support#contact 301

@@ -12,7 +12,7 @@ const data = Object.fromEntries(routes.map(r => [r.path, {
 }]));
 fs.mkdirSync(path.join(__dirname, '../src/data'), { recursive: true });
 fs.writeFileSync(path.join(__dirname, '../src/data/robocore-seo.json'), JSON.stringify(data, null, 2) + '\n');
-const index = '# Plastal-Bot Builders — RoboCore\n\n> RoboCore is a robot kit and coding app for young makers, made in Zambia. V2 is a prototype; school and innovation-hub pilots come next.\n\n## RoboCore pages\n\n' + routes.map(r => `- [${r.body.h1}](${origin}${r.path}): ${r.description}`).join('\n') + `\n\n## Optional\n\n- [RoboCore text reference](${origin}/robocore/llms-full.txt): Plain-text summaries of the public pages.\n`;
+const index = '# Plastal-Bot Builders — RoboCore\n\n> RoboCore is a robot kit and coding app for young makers, designed and built in Zambia. V2 is a prototype; school and innovation-hub pilots come next.\n\n## RoboCore pages\n\n' + routes.map(r => `- [${r.body.h1}](${origin}${r.path}): ${r.description}`).join('\n') + `\n\n## Optional\n\n- [RoboCore text reference](${origin}/robocore/llms-full.txt): Plain-text summaries of the public pages.\n`;
 fs.writeFileSync(path.join(__dirname, '../public/llms.txt'), index);
 const directory = path.join(__dirname, '../public/robocore');
 fs.mkdirSync(directory, { recursive: true });

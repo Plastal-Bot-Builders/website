@@ -826,7 +826,7 @@
     },
     "/robocore": {
       "title": "RoboCore — the robot kit and coding app for young makers | Plastal-Bot Builders",
-      "description": "RoboCore is a robot you build yourself and a coding app to bring it to life: drag-and-drop blocks or Arduino C++, in the browser. Made in Zambia by Plastal-Bot Builders.",
+      "description": "RoboCore is a robot you build yourself and a coding app to bring it to life: drag-and-drop blocks or Arduino C++, in the browser. Designed and built in Zambia by Plastal-Bot Builders.",
       "image": "https://www.plastalbotbuilders.com/resources/social/og-robocore.jpg",
       "isCard": true,
       "imageAlt": "Build a robot. Code it in your browser. The RoboCore robot, a navy frame with a yellow lift and gripper, beside a RoboCore IDE program made of blocks.",
@@ -855,7 +855,7 @@
           "@id": "https://www.plastalbotbuilders.com/robocore#webpage",
           "url": "https://www.plastalbotbuilders.com/robocore",
           "name": "RoboCore — the robot kit and coding app for young makers | Plastal-Bot Builders",
-          "description": "RoboCore is a robot you build yourself and a coding app to bring it to life: drag-and-drop blocks or Arduino C++, in the browser. Made in Zambia by Plastal-Bot Builders.",
+          "description": "RoboCore is a robot you build yourself and a coding app to bring it to life: drag-and-drop blocks or Arduino C++, in the browser. Designed and built in Zambia by Plastal-Bot Builders.",
           "isPartOf": {
             "@id": "https://www.plastalbotbuilders.com/#website"
           },
@@ -875,7 +875,7 @@
           "@type": "CreativeWork",
           "@id": "https://www.plastalbotbuilders.com/robocore#project",
           "name": "RoboCore — the robot kit and coding app for young makers",
-          "description": "RoboCore is a robot you build yourself and a coding app to bring it to life: drag-and-drop blocks or Arduino C++, in the browser. Made in Zambia by Plastal-Bot Builders.",
+          "description": "RoboCore is a robot you build yourself and a coding app to bring it to life: drag-and-drop blocks or Arduino C++, in the browser. Designed and built in Zambia by Plastal-Bot Builders.",
           "creator": {
             "@id": "https://www.plastalbotbuilders.com/#organization"
           },
@@ -890,7 +890,7 @@
               "name": "What is RoboCore?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "RoboCore is a robot kit and coding app for young makers, made in Zambia by Plastal-Bot Builders. Students build the robot, then code it with drag-and-drop blocks or Arduino C++."
+                "text": "RoboCore is a robot kit and coding app for young makers, designed and built in Zambia by Plastal-Bot Builders. Students build the robot, then code it with drag-and-drop blocks or Arduino C++."
               }
             },
             {
@@ -906,7 +906,7 @@
               "name": "Where is RoboCore made?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "RoboCore is made in Zambia by Plastal-Bot Builders. It is currently a prototype, with school and innovation-hub pilots planned next."
+                "text": "RoboCore is designed and built in Zambia by Plastal-Bot Builders. It is currently a prototype, with school and innovation-hub pilots planned next."
               }
             },
             {

@@ -2,7 +2,7 @@
 
 Source: https://www.plastalbotbuilders.com/robocore
 
-RoboCore is a robot you build yourself and a coding app to bring it to life. Start with drag-and-drop blocks, move on to real Arduino C++, and watch your code drive, sense and react. It is made in Zambia by Plastal-Bot Builders.
+RoboCore is a robot you build yourself and a coding app to bring it to life. Start with drag-and-drop blocks, move on to real Arduino C++, and watch your code drive, sense and react. It is designed and built in Zambia by Plastal-Bot Builders.
 
 ## Inside RoboCore V2
 
@@ -38,7 +38,7 @@ RoboCore V2 is the newest prototype, after the first, the self-balancing robot G
 
 ## What is RoboCore?
 
-RoboCore is a robot kit and coding app for young makers, made in Zambia by Plastal-Bot Builders. Students build the robot, then code it with drag-and-drop blocks or Arduino C++.
+RoboCore is a robot kit and coding app for young makers, designed and built in Zambia by Plastal-Bot Builders. Students build the robot, then code it with drag-and-drop blocks or Arduino C++.
 
 ## Can I try RoboCore without a robot?
 
@@ -46,7 +46,7 @@ Yes. The coding app includes a simulated preview board for exploring programs wi
 
 ## Where is RoboCore made?
 
-RoboCore is made in Zambia by Plastal-Bot Builders. It is currently a prototype, with school and innovation-hub pilots planned next.
+RoboCore is designed and built in Zambia by Plastal-Bot Builders. It is currently a prototype, with school and innovation-hub pilots planned next.
 
 ## Can I buy RoboCore?
 

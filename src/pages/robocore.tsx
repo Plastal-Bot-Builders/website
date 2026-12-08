@@ -19,7 +19,8 @@ const RobotViewer = lazy(() => import('../components/RoboCore/RobotViewer'));
 
 /*
  * Copy: the same lines as the RoboCore print pieces (COPY in RoboCore_Event_Branding/figma-plugin/src/02_parts.js),
- * so the stand, the flyer and the website say the same thing. Current website wording: "Made in Zambia";
+ * so the stand, the flyer and the website say the same thing. Current website wording: "Designed and built in Zambia"
+ * ("Made in Zambia" is the goal, for when the boards are made here too);
  * V2 is a prototype and pilots come next, so nothing here promises dates, prices or sales.
  */
 const PILLARS: [string, IconType, string][] = [
@@ -185,7 +186,7 @@ const RoboCorePage: React.FC = () => {
     <>
       <SEOConfig
         title="RoboCore — the robot kit and coding app for young makers | Plastal-Bot Builders"
-        description="RoboCore is a robot you build yourself and a coding app to bring it to life: drag-and-drop blocks or Arduino C++, in the browser. Made in Zambia by Plastal-Bot Builders."
+        description="RoboCore is a robot you build yourself and a coding app to bring it to life: drag-and-drop blocks or Arduino C++, in the browser. Designed and built in Zambia by Plastal-Bot Builders."
         image="/resources/social/og-robocore.jpg"
       />
 
@@ -219,7 +220,7 @@ const RoboCorePage: React.FC = () => {
               <p className="rc-hero-status">RoboCore is a prototype. School pilots in Zambia come next. <Link className="rc-link" to={PILOT}>Ask about a pilot</Link></p>
               <div className="rc-hero-actions" style={{ alignItems: 'center', gap: 18 }}>
                 <span className="rc-chip">
-                  <LuGlobe aria-hidden="true" /> Made in Zambia
+                  <LuGlobe aria-hidden="true" /> Designed and built in Zambia
                 </span>
                 <span className="rc-maker">
                   by

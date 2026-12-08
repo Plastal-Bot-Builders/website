@@ -67,7 +67,8 @@ The names carry the version, so after a new IDE release raise `IDE_VERSION` here
 The words come from the RoboCore print pieces (`COPY` in `RoboCore_Event_Branding/figma-plugin/src/02_parts.js`), so
 the stand, the flyer and the website say the same thing. The rules:
 
-- "Made in Zambia" (updated at the product owner’s request).
+- "Designed and built in Zambia" (the product owner, 3 Dec 2026). "Made in Zambia" is the goal, for when the boards
+  are made here too.
 - RoboCore V2 is a prototype; pilots with schools and innovation hubs come next. No dates, prices or sales until
   they are real.
 - Impact line: "Our team has been part of initiatives that have reached more than 600 young people in Zambia."

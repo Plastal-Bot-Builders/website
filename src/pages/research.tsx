@@ -274,7 +274,7 @@ const Research: React.FC = () => (
             steps={[
               { tag: 'RoboCore V1', title: 'Gypul', text: 'Our open-source self-balancing robot: an ESP32, a motion sensor and 3D-printed parts.' },
               { tag: '2026', title: 'Competition robots', text: 'Three robot generations in four months for the AI for Good finals in Geneva.' },
-              { tag: 'Prototype', title: 'RoboCore V2', text: 'Our own controller board, a robot kit and the RoboCore IDE, made in Zambia.' },
+              { tag: 'Prototype', title: 'RoboCore V2', text: 'Our own controller board, a robot kit and the RoboCore IDE, designed and built in Zambia.' },
               { tag: 'Now', title: 'RoboCore AI', text: 'A wheel-leg robot on the V2 board, controlled by a learned neural network.' },
             ]}
           />
