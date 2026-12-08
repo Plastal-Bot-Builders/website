@@ -1,8 +1,18 @@
 {
   "schema": 1,
-  "latest": "1.0.13",
+  "latest": "1.0.14",
   "page": "https://www.plastalbotbuilders.com/robocore/download",
   "releases": [
+    {
+      "version": "1.0.14",
+      "date": "2026-12-08",
+      "new": [
+        "Check for updates, in Settings and in About.",
+        "When a new version is out, What’s new lists what changed, in plain words.",
+        "Skip this version stops RoboCore mentioning a version you don’t want. The next one still shows.",
+        "About → What’s new shows what changed in the version you have."
+      ]
+    },
     {
       "version": "1.0.13",
       "date": "2026-12-03",
